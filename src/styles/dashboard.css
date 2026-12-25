@@ -1,0 +1,279 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --primary: #4F46E5;
+  --primary-deep: #312E81;
+  --accent: #F59E0B;
+  --surface-glass: rgba(255, 255, 255, 0.76);
+  --surface-solid: rgba(255, 255, 255, 0.92);
+  --border-glass: rgba(255, 255, 255, 0.88);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: #EEF2FA;
+  color: #1E1B4B;
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Atmospheric Glassmorphic Mesh Background matching reference screenshot */
+.velora-canvas {
+  background:
+    radial-gradient(ellipse 46% 36% at 54% 10%, rgba(49, 46, 129, 0.34) 0%, rgba(79, 70, 229, 0.16) 44%, rgba(238, 242, 250, 0) 78%),
+    radial-gradient(ellipse 34% 28% at 72% 16%, rgba(99, 102, 241, 0.22) 0%, rgba(238, 242, 250, 0) 74%),
+    radial-gradient(ellipse 42% 40% at 15% 88%, rgba(245, 158, 11, 0.06) 0%, rgba(238, 242, 250, 0) 70%),
+    linear-gradient(160deg, #F7F9FE 0%, #EFF3FB 48%, #F4F6FC 100%);
+}
+
+.glass-card {
+  background: var(--surface-glass);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid var(--border-glass);
+  box-shadow: 0 8px 30px rgba(42, 37, 102, 0.055), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.24s ease;
+}
+
+.glass-card-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 36px rgba(79, 70, 229, 0.095), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  border-color: rgba(255, 255, 255, 0.98);
+}
+
+.glass-mist-card {
+  background: rgba(255, 255, 255, 0.54);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  box-shadow: 0 8px 28px rgba(42, 37, 102, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease, background 0.24s ease;
+}
+
+.glass-mist-card:hover {
+  background: rgba(255, 255, 255, 0.68);
+  transform: translateY(-2px);
+  box-shadow: 0 14px 32px rgba(49, 46, 129, 0.11);
+}
+
+.glass-inner {
+  background: rgba(255, 255, 255, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow: 0 2px 10px rgba(42, 37, 102, 0.035);
+  transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.glass-inner:hover {
+  background: rgba(255, 255, 255, 0.98);
+  box-shadow: 0 6px 18px rgba(79, 70, 229, 0.08);
+}
+
+/* Metallic Indigo-Silver Credit Card matching screenshot */
+.velora-visa-card {
+  background:
+    radial-gradient(circle at 18% 72%, rgba(255, 255, 255, 0.94) 0%, rgba(235, 240, 252, 0.78) 38%, rgba(165, 180, 252, 0.32) 64%, rgba(49, 46, 129, 0.92) 100%),
+    linear-gradient(128deg, #F8FAFF 0%, #DCE3F8 36%, #6366F1 70%, #272262 100%);
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 14px 30px -8px rgba(49, 46, 129, 0.32), inset 0 1px 1px rgba(255, 255, 255, 0.85);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+}
+
+.velora-visa-card:hover {
+  transform: translateY(-3px) scale(1.01);
+  box-shadow: 0 20px 36px -8px rgba(49, 46, 129, 0.42);
+}
+
+.velora-visa-card::before {
+  content: '';
+  position: absolute;
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  border: 26px solid rgba(255, 255, 255, 0.14);
+  right: -65px;
+  bottom: -90px;
+  pointer-events: none;
+}
+
+.velora-visa-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.32) 48%, transparent 65%);
+  transform: translateX(-100%);
+  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.velora-visa-card:hover::after {
+  transform: translateX(100%);
+}
+
+/* Sidebar Icon Pill */
+.nav-pill {
+  width: 44px;
+  height: 44px;
+  border-radius: 9999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.85);
+  color: #64748B;
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow: 0 4px 12px rgba(42, 37, 102, 0.05);
+  transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  position: relative;
+}
+
+.nav-pill:hover {
+  background: #FFFFFF;
+  color: #4F46E5;
+  transform: translateY(-1px) scale(1.04);
+  box-shadow: 0 8px 18px rgba(79, 70, 229, 0.14);
+}
+
+.nav-pill.active {
+  background: linear-gradient(135deg, #312E81 0%, #4F46E5 100%);
+  color: #FFFFFF;
+  border-color: rgba(79, 70, 229, 0.35);
+  box-shadow: 0 8px 20px rgba(49, 46, 129, 0.34);
+}
+
+/* Tooltip */
+.nav-tooltip {
+  position: absolute;
+  left: 56px;
+  top: 50%;
+  transform: translateY(-50%) translateX(-6px);
+  background: #1E1B4B;
+  color: #FFFFFF;
+  font-size: 12px;
+  font-weight: 500;
+  padding: 5px 10px;
+  border-radius: 8px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.18s ease;
+  z-index: 60;
+  box-shadow: 0 6px 16px rgba(30, 27, 75, 0.25);
+}
+
+.nav-pill:hover .nav-tooltip {
+  opacity: 1;
+  transform: translateY(-50%) translateX(0);
+}
+
+/* Staggered Entrance Animations */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-stagger {
+  animation: fadeSlideUp 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.delay-1 { animation-delay: 40ms; }
+.delay-2 { animation-delay: 90ms; }
+.delay-3 { animation-delay: 140ms; }
+.delay-4 { animation-delay: 190ms; }
+.delay-5 { animation-delay: 240ms; }
+
+/* Custom Slim Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(79, 70, 229, 0.22);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(79, 70, 229, 0.45);
+}
+
+/* Modal & Drawer Transitions */
+.overlay-backdrop {
+  transition: opacity 0.22s ease;
+}
+
+.modal-panel {
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
+}
+
+.drawer-panel {
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Toast animation */
+@keyframes toastIn {
+  from { opacity: 0; transform: translateY(14px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.toast-item {
+  animation: toastIn 0.26s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Subtle pulse for active dot */
+@keyframes pulseDot {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.25); opacity: 0.8; }
+}
+
+.pulse-dot {
+  animation: pulseDot 2.2s ease-in-out infinite;
+}
+
+.app-shell {
+  height: 100vh;
+  height: 100dvh;
+}
+
+.velora-canvas :focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+@media (max-width: 399px) {
+  .topbar-brand, .topbar-actions {
+    gap: 0.5rem;
+  }
+
+  :is(#mobileMenuBtn, #globalSearchToggle, #notifToggle, #profileToggle, #brandLogoBtn > div) {
+    width: 2rem;
+    height: 2rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
