@@ -1,5 +1,7 @@
 # Velora — Digital Banking Dashboard
 
+Dibuat oleh [Lalu Arif Trasna Ashari](https://github.com/LALUARIFTA)
+
 Velora is a responsive, frontend-only finance dashboard template. Explore an account overview, charts, transaction history, cards, bills, recipients, and settings without signing in.
 
 [Open the live demo](https://laluarifta.github.io/digital_banking_finance_dashboard-/)
